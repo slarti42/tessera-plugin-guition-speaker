@@ -1,11 +1,11 @@
 # Guition speaker: the loudspeaker output of the Guition 3,5-inch (JC3248W535C) as the screen's speaker, the
-# feature `speaker` (ts_speaker) that other plugins play on (Alarm clock, Timers, Tap sound). The board's NS4168
+# feature `speaker` (ts_speaker) that other plugins play on (Alarm clock, Timers, Tap sound).
 # Every name, label and hint below is a key into translations/<language>.json, part "app".
 id: guition_speaker
-version: 0.1.0
+version: 0.2.0
 api: "0.8"
 icon: speaker
-maintainer: woldhek
+maintainer: slarti42
 license: MIT
 stage: beta
 topics: [tech]

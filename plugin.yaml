@@ -12,19 +12,23 @@ speaker:
   # The bus runs in silence from the start and never stops (timeout: never), as Tessera's own boards keep theirs: an
   # amplifier that loses its clock pops when it gets it back, before every sound. `mono` sends the sound on both
   # channels, whichever one the NS4168 is wired to play.
+  # The running bus also means the NS4168 never sits on an idle bus, where it can hum and heat the speaker. It runs at
+  # 16 kHz, as on Tessera's Guition P4: the app's alert sounds are 16 kHz, and a third of the I2S traffic of 48 kHz leaves more PSRAM bandwidth
+  # for the RGB panel, which tears when it is starved.
   - platform: i2s_audio
     id: guition_speaker_out
     i2s_audio_id: guition_speaker_bus
     i2s_dout_pin: 41
     dac_type: external
-    sample_rate: 48000
+    sample_rate: 16000
     bits_per_sample: 16bit
     channel: mono
     # Half a second of room: a plugin's sound at the bus's own rate passes the resampler and lands here, handed over
     # from the screen's loop, which can be away that long while it draws (Tessera's features/audio.yaml, the same rule).
     buffer_duration: 500ms
     timeout: never
-  # The speaker plugins play on (the feature `speaker`): a sound at any rate reaches the bus at 48 kHz.
+  # The speaker plugins play on (the feature `speaker`): a sound at any rate (Tap sound's 48 kHz clicks) reaches the
+  # bus at 16 kHz, so the bus never restarts for another rate.
   - platform: resampler
     id: ts_speaker
     output_speaker: guition_speaker_out
