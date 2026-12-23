@@ -3,7 +3,7 @@
 > Needs a small change on the board first: out of the box the speaker output is not connected (below, "Before you
 > add it"). Not together with Guition relays: both use the same three pins.
 
-The Guition 4-inch screen (ESP32-S3-4848S040) has an amplifier for a small loudspeaker on its board, but Tessera does
+The Guition 3,5-inch screen (JC3248W535C) has an amplifier for a small loudspeaker on its board, but Tessera does
 not use it. This plugin makes it the screen's speaker, so plugins that play sounds work on this screen too: the
 **Alarm clock**, **Timers**, **Pomodoro** and **Tap sound**, and the sound the app plays with an alert.
 
@@ -23,8 +23,8 @@ not use it. This plugin makes it the screen's speaker, so plugins that play soun
 ## Set up
 
 1. In Tessera, open Plugins, choose **Add with a link** and paste
-   `https://github.com/bwente/tessera-plugin-guition-speaker`.
-2. Tick the Guition 4-inch screen and apply. The screen builds once.
+   `https://github.com/slarti42/tessera-plugin-guition-speaker`.
+2. Tick the Guition 3.5-inch screen and apply. The screen builds once.
 3. Watch the screen's log once it starts: `I2S bus running in silence at 16000 Hz` says the amplifier gets its clock.
    `I2S bus did not start` means: power off and disconnect the speaker before anything else.
 4. Open the plugin's details on the screen's Plugins tab, **Settings**, and press **Run** beside **Test the speaker**:
