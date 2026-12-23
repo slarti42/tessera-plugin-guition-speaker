@@ -5,7 +5,7 @@ id: guition_speaker
 version: 0.2.0
 api: "0.8"
 icon: speaker
-maintainer: bwente
+maintainer: slarti42
 license: MIT
 stage: beta
 topics: [tech]
