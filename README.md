@@ -1,7 +1,5 @@
 # Guition speaker
 
-> Needs a small change on the board first: out of the box the speaker output is not connected (below, "Before you
-> add it"). Not together with Guition relays: both use the same three pins.
 
 The Guition 3,5-inch screen (JC3248W535C) has an amplifier for a small loudspeaker on its board, but Tessera does
 not use it. This plugin makes it the screen's speaker, so plugins that play sounds work on this screen too: the
